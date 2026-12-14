@@ -378,6 +378,16 @@
         /* Total card */
         document.getElementById('totalAmount').textContent = formatCurrency(data.total, currency);
 
+        /* Fee split mode line — mirrors the Android app: missing field defaults to
+         * "proportional" for backward compatibility with receipts saved before this
+         * feature was introduced. */
+        var feeSplitEl = document.getElementById('feeSplitMode');
+        var feeSplitMode = data.feeSplitMode || 'proportional';
+        feeSplitEl.textContent = feeSplitMode === 'even'
+            ? 'Tax, tip & charges are split equally among all people.'
+            : 'Tax, tip & charges are split proportionally based on what each person ordered.';
+        feeSplitEl.style.display = '';
+
         /* Donut chart */
         var chartSection = document.getElementById('chartSection');
         if (splits.length > 0) {

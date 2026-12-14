@@ -168,6 +168,13 @@ body {
     color: rgba(255,255,255,0.7);
     text-align: center;
 }
+.fee-split-mode {
+    font-size: 0.72rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    margin-top: 10px;
+}
 
 /* ── Section header ─────────────────────────────────────────── */
 .section-header {
